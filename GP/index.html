@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioTracker — Protótipo MVP</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>🌱 BioTracker <span class="badge">MVP • SAGA SENAI</span></h1>
+      <p>Automação e Triagem Inteligente de Resíduos Orgânicos</p>
+    </div>
+    <span class="status">● YOLOv8 Vision Ativo</span>
+  </header>
+
+  <!-- Etapa 1: Entrada & Rastreabilidade -->
+  <section class="card intake">
+    <div>
+      <small>ETAPA 1 • TRANSBORDO</small>
+      <h2>Leitura da Bombona (QR Code)</h2>
+    </div>
+
+    <div class="controls">
+      <select id="clientSelect">
+        <option value="Restaurante Sabor Mineiro" data-bin="BOM-104" data-weight="42.5">Restaurante Sabor Mineiro (BOM-104)</option>
+        <option value="Supermercado Central" data-bin="BOM-219" data-weight="68.0">Supermercado Central (BOM-219)</option>
+        <option value="Padaria Pão Quente" data-bin="BOM-087" data-weight="29.4">Padaria Pão Quente (BOM-087)</option>
+      </select>
+      <span class="weight-tag" id="batchWeight">42.5 kg</span>
+      <button class="btn btn-primary" id="btnScan">📷 Bipar Lote</button>
+    </div>
+  </section>
+
+  <main class="grid">
+    <!-- Etapa 2: Esteira com Visão Computacional -->
+    <section class="card">
+      <div class="row-between">
+        <div>
+          <small>ETAPA 2 • VISÃO COMPUTACIONAL</small>
+          <h2>Esteira de Triagem YOLO</h2>
+        </div>
+        <button class="btn btn-dark" id="btnAuto">▶️ Auto</button>
+      </div>
+
+      <div class="conveyor">
+        <div class="hud" id="hud">Câmera YOLO aguardando item...</div>
+        <div class="belt" id="belt"></div>
+
+        <div class="bins">
+          <div class="bin organic" id="bin-organic">
+            <span>🌿 Orgânico</span>
+            <strong id="count-organic">8</strong>
+          </div>
+          <div class="bin recyclable" id="bin-recyclable">
+            <span>♻️ Reciclável</span>
+            <strong id="count-recyclable">1</strong>
+          </div>
+          <div class="bin reject" id="bin-reject">
+            <span>🗑️ Rejeito</span>
+            <strong id="count-reject">1</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-bar" id="simBar">
+        <button class="chip organic" data-name="Hortifrúti" data-type="organic">+ 🥬 Orgânico</button>
+        <button class="chip recyclable" data-name="Garrafa PET" data-type="recyclable">+ 🧴 Reciclável</button>
+        <button class="chip reject" data-name="Isopor Sujo" data-type="reject">+ 📦 Rejeito</button>
+      </div>
+    </section>
+
+    <!-- Etapas 3 e 4: Higienização & Pureza -->
+    <aside class="card side">
+      <div>
+        <small>ETAPA 3 • CABINE CLP &amp; REÚSO</small>
+        <h2>Higienização Inteligente</h2>
+
+        <div class="info-box">
+          <div class="row-between">
+            <span>Bombona:</span>
+            <strong id="washBin">BOM-104</strong>
+          </div>
+          <div class="row-between">
+            <span>Ciclo CLP:</span>
+            <span class="cycle medium" id="washCycle">MÉDIO (45s)</span>
+          </div>
+          <div class="row-between">
+            <span>Água Economizada:</span>
+            <strong id="waterSaved">120 L</strong>
+          </div>
+        </div>
+
+        <button class="btn btn-teal full" id="btnWash">🚿 Lavar Bombona</button>
+      </div>
+
+      <hr />
+
+      <div>
+        <small>ETAPA 4 • SCORE DO CLIENTE</small>
+        <h3 id="activeClient">Restaurante Sabor Mineiro</h3>
+        <p class="purity-text">Pureza do Lote: <strong id="purityPct">80%</strong></p>
+        <div class="progress">
+          <div class="bar organic" id="barOrganic" style="width: 80%"></div>
+          <div class="bar recyclable" id="barRecyclable" style="width: 10%"></div>
+          <div class="bar reject" id="barReject" style="width: 10%"></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
